@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}
+	Login Page
+{% endblock %}
+{% block content %}
+	{% include 'partials/navbar.html' %}
+	<div class="row mt-5">
+		<h1 class="text-primary text-center my-2">Log into your account</h1>
+		{% if form.errors %}
+			<div class="alert alert-danger">
+				Invalid username or password.
+				Please try again.
+			</div>
+		{% endif %}
+		<div class="col-md-6 mx-auto">
+			<form method="POST" action="{% url 'account_login' %}">
+				{% csrf_token %}
+				{{ form|crispy }}
+				{{ redirect_field }}
+				<button type="submit"
+				class="btn btn-primary w-100">
+				Login
+				</button>
+			</form>
+			<hr>
+			<p class="text-center mb-0">
+				Don't have an account?
+				<a href="{% url 'account_signup' %}">
+					Register
+				</a>
+			</p>
+		</div>
+	</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+<header class="row">
+	<nav class="bg-light d-flex justify-content-between align-items-center">
+		<div>
+			<a href="#">AllAuthTest</a>
+		</div>
+		<ul class="d-flex align-items-center">
+			{% if user.is_authenticated %}
+				<li class="m-2 list-unstyled"><a href="{% url 'secret' %}">Secret</a></li>
+				<li class="m-2 list-unstyled"><a href="{% url 'account_email' %}">Email</a></li>
+				<li class="m-2 list-unstyled"><a href="{% url 'account_change_password' %}">Change Password</a></li>
+				<li class="m-2 list-unstyled"><a href="{% url 'account_logout' %}">Logout</a></li>
+			{% else %}
+				<li class="m-2 list-unstyled"><a href="{% url 'account_signup' %}">Signup</a></li>
+				<li class="m-2 list-unstyled"><a href="{% url 'account_login' %}">Login</a></li>
+			{% endif %}
+		</ul>
+	</nav>
+</header>

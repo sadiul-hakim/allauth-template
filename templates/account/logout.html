@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}
+	Sign Out
+{% endblock %}
+{% block content %}
+	{% include 'partials/navbar.html' %}
+	<div class="row mt-5">
+		<h1 class="text-primary text-center my-2">Sign out</h1>
+		<p class="text-center text-muted mb-4">
+			Are you sure you want to sign out?
+		</p>
+		<div class="col-md-6 mx-auto">
+			<form method="POST" action="{% url 'account_logout' %}">
+				{% csrf_token %}
+
+				{% if redirect_field_value %}
+					<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">
+				{% endif %}
+
+				<div class="d-flex gap-2">
+					<button type="submit" class="btn btn-danger flex-fill">
+						Sign Out
+					</button>
+					<a href="{% if request.META.HTTP_REFERER %}{{ request.META.HTTP_REFERER }}{% else %}/{% endif %}"
+						class="btn btn-outline-secondary flex-fill">
+						Cancel
+					</a>
+				</div>
+			</form>
+		</div>
+	</div>
+{% endblock %}

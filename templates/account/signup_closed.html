@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}
+	Sign Up Closed
+{% endblock %}
+{% block content %}
+	{% include 'partials/navbar.html' %}
+	<div class="row mt-5">
+		<h1 class="text-primary text-center my-2">Sign up closed</h1>
+		<div class="col-md-6 mx-auto">
+			<div class="alert alert-warning text-center">
+				We are sorry, but signups are currently closed.
+			</div>
+			<a href="{% url 'account_login' %}" class="btn btn-primary w-100">Back to login</a>
+		</div>
+	</div>
+{% endblock %}

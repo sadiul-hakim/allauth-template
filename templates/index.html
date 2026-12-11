@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}
+	Index Page
+{% endblock %}
+{% block content %}
+	{% include 'partials/navbar.html' %}
+	Home Page
+	<a href="{% url 'secret' %}">Secret Page</a>
+{% endblock %}

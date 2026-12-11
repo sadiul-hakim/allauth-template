@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}
+	Verification Required
+{% endblock %}
+{% block content %}
+	{% include 'partials/navbar.html' %}
+	<div class="row mt-5">
+		<h1 class="text-primary text-center my-2">Verification required</h1>
+		<div class="col-md-6 mx-auto">
+			<div class="alert alert-warning text-center">
+				You need to verify your email address before you can continue.
+				Check your inbox for the confirmation link.
+			</div>
+			<a href="{% url 'account_email' %}" class="btn btn-primary w-100">
+				Manage email addresses
+			</a>
+		</div>
+	</div>
+{% endblock %}
